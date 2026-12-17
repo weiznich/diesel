@@ -664,6 +664,7 @@ macro_rules! impl_sql_type {
         is_null = [$($is_null: tt)*],
     )=> {
         #[cfg_attr(diesel_docsrs, doc(hidden))]
+        #[diagnostic::do_not_recommend]
         impl<$($ST,)*> SqlType for ($($ST,)*)
         where
             $($ST: SqlType,)*
@@ -700,6 +701,7 @@ macro_rules! impl_sql_type {
     };
     ($T1: ident,) => {
         #[cfg_attr(diesel_docsrs, doc(fake_variadic))]
+        #[diagnostic::do_not_recommend]
         impl<$T1> SqlType for ($T1,)
         where $T1: SqlType,
         {

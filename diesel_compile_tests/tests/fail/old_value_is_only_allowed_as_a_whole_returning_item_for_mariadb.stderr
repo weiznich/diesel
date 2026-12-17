@@ -64,14 +64,14 @@ error[E0277]: the trait bound `OldValueOf<Text>: SqlType` is not satisfied
     |          required by a bound introduced by this call
     |
     = help: the following other types implement trait `diesel::sql_types::SqlType`:
-              (T,)
-              (T, T1)
-              (T, T1, T2)
-              (T, T1, T2, T3)
-              (T, T1, T2, T3, T4)
-              (T, T1, T2, T3, T4, T5)
-              (T, T1, T2, T3, T4, T5, T6)
-              (T, T1, T2, T3, T4, T5, T6, T7)
+              BigInt
+              CChar
+              Cidr
+              Citext
+              Datetime
+              Inet
+              Interval
+              Json
             and N others
     = note: required for `Eq<name, OldValue<name>>` to implement `Expression`
     = note: 1 redundant requirement hidden
@@ -192,14 +192,14 @@ LL |         .returning(diesel::dsl::case_when(users::id.eq(1), old_value(users:
    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `diesel::sql_types::SqlType` is not implemented for `OldValueOf<Text>`
    |
    = help: the following other types implement trait `diesel::sql_types::SqlType`:
-             (T,)
-             (T, T1)
-             (T, T1, T2)
-             (T, T1, T2, T3)
-             (T, T1, T2, T3, T4)
-             (T, T1, T2, T3, T4, T5)
-             (T, T1, T2, T3, T4, T5, T6)
-             (T, T1, T2, T3, T4, T5, T6, T7)
+             BigInt
+             CChar
+             Cidr
+             Citext
+             Datetime
+             Inet
+             Interval
+             Json
            and N others
 note: required by a bound in `case_when`
   --> ROOT/diesel/src/expression/case_when.rs
@@ -219,14 +219,14 @@ error[E0277]: the trait bound `OldValueOf<Nullable<Text>>: SqlType` is not satis
     |          required by a bound introduced by this call
     |
     = help: the following other types implement trait `diesel::sql_types::SqlType`:
-              (T,)
-              (T, T1)
-              (T, T1, T2)
-              (T, T1, T2, T3)
-              (T, T1, T2, T3, T4)
-              (T, T1, T2, T3, T4, T5)
-              (T, T1, T2, T3, T4, T5, T6)
-              (T, T1, T2, T3, T4, T5, T6, T7)
+              BigInt
+              CChar
+              Cidr
+              Citext
+              Datetime
+              Inet
+              Interval
+              Json
             and N others
     = note: required for `CaseWhen<CaseWhenConditionsLeaf<Grouped<_>, _>, _>` to implement `Expression`
     = note: required for `CaseWhen<CaseWhenConditionsLeaf<Grouped<_>, _>, _>` to implement `AppearsOnTable<ReturningQuerySource<_, table>>`
@@ -265,7 +265,7 @@ LL | pub struct OldValueOf<ST>(PhantomData<ST>);
             `&mut diesel::mariadb::returning::old_impl::OldValue<columns::id>: Expression`
             which is required by `&mut diesel::mariadb::returning::old_impl::OldValue<columns::id>: diesel::ExpressionMethods`
 
-error[E0277]: the trait bound `OldValueOf<Text>: SqlType` is not satisfied
+error[E0277]: the trait bound `(OldValueOf<Text>,): SqlType` is not satisfied
    --> tests/fail/old_value_is_only_allowed_as_a_whole_returning_item_for_mariadb.rs:110:20
     |
 LL |           .returning(diesel::dsl::case_when(
@@ -275,20 +275,18 @@ LL | |
 LL | |             users::id.eq(1),
 LL | |             (old_value(users::name),).nullable(),
 LL | |         ))
-    | |_________^ the trait `diesel::sql_types::SqlType` is not implemented for `OldValueOf<Text>`
+    | |_________^ the trait `diesel::sql_types::SqlType` is not implemented for `(OldValueOf<Text>,)`
     |
     = help: the following other types implement trait `diesel::sql_types::SqlType`:
-              (T,)
-              (T, T1)
-              (T, T1, T2)
-              (T, T1, T2, T3)
-              (T, T1, T2, T3, T4)
-              (T, T1, T2, T3, T4, T5)
-              (T, T1, T2, T3, T4, T5, T6)
-              (T, T1, T2, T3, T4, T5, T6, T7)
+              BigInt
+              CChar
+              Cidr
+              Citext
+              Datetime
+              Inet
+              Interval
+              Json
             and N others
-    = note: required for `(OldValueOf<Text>,)` to implement `diesel::sql_types::SqlType`
-    = note: 1 redundant requirement hidden
     = note: required for `Nullable<(OldValueOf<Text>,)>` to implement `diesel::sql_types::SqlType`
 note: required by a bound in `case_when`
    --> ROOT/diesel/src/expression/case_when.rs
